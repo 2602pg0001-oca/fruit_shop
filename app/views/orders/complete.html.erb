@@ -2,11 +2,24 @@
 
 <h3>ご注文が完了しました。</h3>
 
-<h4>商品名</h4>
-<%= @product.name %>
+<hr>
 
-<h4>個数</h4>
-<%= @order.count %> 個
+<% @order_details.each do |detail| %>
+  <div style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+    <h4>商品名</h4>
+    <%= detail.product.name %>
 
-<h4>金額</h4>
+    <h4>個数</h4>
+    <%# confirmやcreateで保存されている「quantity」を使用 %>
+    <%= detail.quantity %> 個
+
+    <h4>金額（単価）</h4>
+    <%# confirmやcreateで保存されている「price」を使用 %>
+    <%= detail.price %> 円
+  </div>
+<% end %>
+
+<hr>
+
+<h4>合計金額</h4>
 <%= @order.total_price %> 円
